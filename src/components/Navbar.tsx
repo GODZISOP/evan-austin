@@ -132,11 +132,8 @@ export default function Navbar() {
           initial="hidden" animate="visible" variants={driftUp} transition={{ delay: 0.2 }}
           className="hidden md:flex gap-8 items-center text-xs font-bold uppercase tracking-widest pointer-events-auto"
         >
-          <Link href="/#about">
-            <span className="cursor-pointer hover:text-red-500 transition-colors">About</span>
-          </Link>
           <Link href="/about">
-            <span className="cursor-pointer hover:text-red-500 transition-colors">My Story</span>
+            <span className="cursor-pointer hover:text-red-500 transition-colors">About</span>
           </Link>
           <Link href="/services">
             <span className="cursor-pointer hover:text-red-500 transition-colors">Services</span>
@@ -393,7 +390,7 @@ export default function Navbar() {
             <div className="flex flex-col gap-2 relative z-10">
               <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}>
                 <Link
-                  href="/#about"
+                  href="/about"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-3 text-2xl font-bold uppercase tracking-widest text-white hover:text-red-500 transition-colors border-b border-white/8"
                 >
@@ -576,16 +573,6 @@ export default function Navbar() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.28 }}>
-                <Link
-                  href="/about"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 text-2xl font-bold uppercase tracking-widest text-white hover:text-red-500 transition-colors border-b border-white/8"
-                >
-                  My Story
-                </Link>
               </motion.div>
 
               <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
