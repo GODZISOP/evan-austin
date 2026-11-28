@@ -161,21 +161,24 @@ export default function AboutPage() {
       {/* ══════════════════════════════════════
           EDITORIAL HERO — balanced, animated, centered layout
       ══════════════════════════════════════ */}
-      <section ref={heroRef} className="relative w-full min-h-[92vh] lg:min-h-screen flex flex-col justify-between overflow-hidden bg-[#c41e1e]">
+      {/* ══════════════════════════════════════
+          EDITORIAL HERO — Fully Responsive (Mobile, Tablet, Desktop)
+      ══════════════════════════════════════ */}
+      <section ref={heroRef} className="relative w-full min-h-[100dvh] lg:min-h-screen flex flex-col justify-between overflow-hidden bg-[#c41e1e]">
 
         {/* ── Background Editorial Depth & Lighting ── */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#d92323] via-[#b81818] to-[#8a0f0f]" />
         
         {/* Subtle radial spotlight on Evan */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/4 w-[600px] h-[600px] bg-red-400/20 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 md:-translate-x-1/4 w-[350px] md:w-[600px] h-[350px] md:h-[600px] bg-red-400/20 rounded-full blur-[90px] md:blur-[120px] pointer-events-none" />
 
-        {/* Giant Watermark Typography across center (fills negative space with editorial polish) */}
-        <div className="absolute top-[32%] left-0 right-0 overflow-hidden pointer-events-none select-none z-0">
+        {/* Giant Watermark Typography across center (responsive clamp font size) */}
+        <div className="absolute top-[28%] md:top-[32%] left-0 right-0 overflow-hidden pointer-events-none select-none z-0">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 0.12, x: 0 }}
             transition={{ duration: 1.2, delay: 0.3 }}
-            className="font-black text-[12vw] tracking-tighter uppercase whitespace-nowrap text-white leading-none pl-6"
+            className="font-black text-[15vw] md:text-[12vw] tracking-tighter uppercase whitespace-nowrap text-white leading-none pl-4 md:pl-6"
           >
             WALKING RÉSUMÉ
           </motion.div>
@@ -188,7 +191,7 @@ export default function AboutPage() {
         />
 
         {/* ── Top Header Bar & Branding ── */}
-        <div className="relative z-30 px-6 md:px-12 lg:px-16 pt-24 md:pt-28 flex flex-col md:flex-row justify-between items-start gap-6">
+        <div className="relative z-30 px-5 sm:px-8 md:px-12 lg:px-16 pt-20 sm:pt-24 md:pt-28 flex flex-col md:flex-row justify-between items-start gap-4 md:gap-6">
           
           {/* Main Title Block */}
           <div className="max-w-xl">
@@ -196,17 +199,17 @@ export default function AboutPage() {
               initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15, duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[10px] font-mono uppercase tracking-[0.25em] text-white/90 mb-4 backdrop-blur-sm"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/30 border border-white/20 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-white/95 mb-3 sm:mb-4 backdrop-blur-sm"
             >
               <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
               ELITE FITNESS & MINDSET PHILOSOPHY
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white leading-[0.95]"
+              className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white leading-[0.95]"
             >
               OUR CORE
               <br />
@@ -214,10 +217,10 @@ export default function AboutPage() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.7 }}
-              className="mt-4 text-sm md:text-base text-white/85 max-w-md font-normal leading-relaxed"
+              className="mt-3 sm:mt-4 text-xs sm:text-sm md:text-base text-white/85 max-w-md font-normal leading-relaxed"
             >
               17+ years of relentless consistency. You bring the commitment, I&apos;ll provide the direction.
             </motion.p>
@@ -228,7 +231,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.7 }}
-            className="flex items-center gap-3 bg-black/30 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-full shadow-lg"
+            className="flex items-center gap-2.5 sm:gap-3 bg-black/35 backdrop-blur-md border border-white/15 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-lg shrink-0 self-start md:self-auto"
           >
             <div className="flex -space-x-2">
               {[
@@ -238,30 +241,30 @@ export default function AboutPage() {
               ].map((src, i) => (
                 <div
                   key={i}
-                  className="w-8 h-8 rounded-full border-2 border-white/60 overflow-hidden relative shadow-sm"
+                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-white/60 overflow-hidden relative shadow-sm"
                 >
                   <Image src={src} alt="Evan" fill className="object-cover grayscale hover:grayscale-0 transition-all" sizes="32px" />
                 </div>
               ))}
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-xs uppercase tracking-wider text-white">Evan Austin</span>
-              <span className="font-mono text-[9px] uppercase tracking-widest text-white/70">Certified Coach</span>
+              <span className="font-bold text-[11px] sm:text-xs uppercase tracking-wider text-white">Evan Austin</span>
+              <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-widest text-white/70">Certified Coach</span>
             </div>
           </motion.div>
         </div>
 
-        {/* ── Centered Evan Cutout Portrait with Smooth Animations ── */}
-        <div className="relative z-20 flex-1 flex items-end justify-center pointer-events-none select-none min-h-[360px] md:min-h-[440px] lg:min-h-[500px]">
+        {/* ── Centered Evan Cutout Portrait (Responsive Sizing & Floating Motion) ── */}
+        <div className="relative z-20 flex-1 flex items-end justify-center pointer-events-none select-none min-h-[280px] sm:min-h-[360px] md:min-h-[440px] lg:min-h-[500px] my-2 sm:my-0">
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 50 }}
+            initial={{ opacity: 0, scale: 0.92, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.9, ease: [0.21, 0.47, 0.32, 0.98] }}
             style={{ y: imgY }}
-            className="relative w-[75vw] sm:w-[60vw] md:w-[48vw] lg:w-[38vw] max-w-[540px] aspect-[3/4] -mb-4 lg:-mb-8"
+            className="relative w-[85vw] sm:w-[65vw] md:w-[48vw] lg:w-[38vw] max-w-[520px] aspect-[3/4] -mb-2 sm:-mb-4 lg:-mb-6"
           >
             {/* Subtle energetic aura behind cutout */}
-            <div className="absolute inset-x-8 top-12 bottom-0 bg-black/35 rounded-full blur-2xl -z-10" />
+            <div className="absolute inset-x-8 top-12 bottom-0 bg-black/40 rounded-full blur-2xl -z-10" />
 
             {/* Floating animation wrapper */}
             <motion.div
@@ -275,52 +278,52 @@ export default function AboutPage() {
                 fill
                 className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)]"
                 priority
-                sizes="(max-width: 768px) 75vw, 40vw"
+                sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 38vw"
               />
             </motion.div>
           </motion.div>
         </div>
 
-        {/* ── 4-Column Breakdown Row (Clear Glassmorphism Cards) ── */}
-        <div className="relative z-30 px-6 md:px-12 lg:px-16 pb-8 md:pb-12 pt-2">
+        {/* ── 4-Column Breakdown Row (2-col on mobile, 4-col on desktop) ── */}
+        <div className="relative z-30 px-4 sm:px-8 md:px-12 lg:px-16 pb-6 sm:pb-8 md:pb-12 pt-1 sm:pt-2">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4"
           >
             {breakdown.map((col, i) => (
               <motion.div
                 key={i}
-                whileHover={{ y: -5, backgroundColor: "rgba(0, 0, 0, 0.55)" }}
+                whileHover={{ y: -4, backgroundColor: "rgba(0, 0, 0, 0.6)" }}
                 transition={{ duration: 0.2 }}
-                className="relative bg-black/40 backdrop-blur-md border border-white/15 hover:border-white/30 rounded-xl p-5 md:p-6 flex flex-col justify-between transition-colors shadow-xl shadow-black/30"
+                className="relative bg-black/45 backdrop-blur-md border border-white/15 hover:border-white/30 rounded-xl p-3.5 sm:p-4 md:p-6 flex flex-col justify-between transition-colors shadow-xl shadow-black/30"
               >
                 <div>
-                  <h3 className="font-bold text-sm md:text-base uppercase tracking-wider text-white mb-3">
+                  <h3 className="font-bold text-xs sm:text-sm md:text-base uppercase tracking-wider text-white mb-2 sm:mb-3">
                     {col.label}
                   </h3>
-                  <ul className="space-y-1.5 mb-5">
+                  <ul className="space-y-1 sm:space-y-1.5 mb-3 sm:mb-5">
                     {col.bullets.map((b, bi) => (
-                      <li key={bi} className="flex items-start gap-2 text-xs text-white/80 leading-relaxed font-light">
+                      <li key={bi} className="flex items-start gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-white/85 leading-tight sm:leading-relaxed font-light">
                         <span className="text-red-400 mt-0.5 shrink-0">•</span>
-                        {b}
+                        <span>{b}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 {/* Metric box with corner crosshairs */}
-                <div className="relative inline-flex items-baseline gap-1.5 border border-white/25 rounded-lg px-4 py-2.5 bg-white/10 backdrop-blur-sm self-start">
+                <div className="relative inline-flex items-baseline gap-1 border border-white/25 rounded-lg px-2.5 sm:px-4 py-1.5 sm:py-2 bg-white/10 backdrop-blur-sm self-start">
                   <CornerAccent pos="tl" />
                   <CornerAccent pos="tr" />
                   <CornerAccent pos="bl" />
                   <CornerAccent pos="br" />
-                  <span className="font-black text-2xl md:text-3xl text-white leading-none">
+                  <span className="font-black text-lg sm:text-2xl md:text-3xl text-white leading-none">
                     {col.pct}
                   </span>
                   {col.unit && (
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-white/70">
+                    <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-white/70">
                       {col.unit}
                     </span>
                   )}
