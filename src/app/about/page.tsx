@@ -6,9 +6,55 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Quote } from "lucide-react";
 
-/* ─────────────────────────────────────────────
-   Story chapters — each has text + an image
-───────────────────────────────────────────── */
+/* ─── 4-column breakdown data (Evan's real details) ─── */
+const breakdown = [
+  {
+    pct: "17+",
+    unit: "YRS",
+    label: "Training Experience",
+    bullets: [
+      "Started at age 20, now 37",
+      "135 lbs → 200 lbs transformation",
+      "Competitive bodybuilder",
+      "Gym is his daily sanctuary",
+    ],
+  },
+  {
+    pct: "1-ON-1",
+    unit: "",
+    label: "Personal Coaching",
+    bullets: [
+      "Direct access to Evan 24/7",
+      "Custom program for your goals",
+      "Weight loss, muscle gain, bulk",
+      "Accountability every step",
+    ],
+  },
+  {
+    pct: "100%",
+    unit: "",
+    label: "Client Commitment",
+    bullets: [
+      "No shortcuts, no quick fixes",
+      "Mindset + physique coaching",
+      "Real results through discipline",
+      "Mind-muscle connection focus",
+    ],
+  },
+  {
+    pct: "3-IN-1",
+    unit: "",
+    label: "Full Lifestyle System",
+    bullets: [
+      "Training intensity & execution",
+      "Simple consistent nutrition",
+      "Rest, recovery & stretching",
+      "Walking résumé philosophy",
+    ],
+  },
+];
+
+/* ─── Story chapters ─── */
 const chapters = [
   {
     id: "beginnings",
@@ -19,8 +65,7 @@ const chapters = [
     imageAlt: "Evan early athletic days",
     imagePosition: "right",
     accent: "red",
-    pullQuote:
-      "I wasn't ever a particularly big guy, but I was always athletic.",
+    pullQuote: "I wasn't ever a particularly big guy, but I was always athletic.",
     paragraphs: [
       "I played soccer for eight years and skateboarded for another nine. I was always making the school teams, but academics were a different story.",
       "I struggled with school, and it wasn't until I was 33 that I discovered I had ADHD. Looking back, a lot of things finally started making sense.",
@@ -37,8 +82,7 @@ const chapters = [
     imageAlt: "Evan going through tough times",
     imagePosition: "left",
     accent: "neutral",
-    pullQuote:
-      "I experienced the loss of my brother. I really wasn't doing well emotionally.",
+    pullQuote: "I experienced the loss of my brother. I really wasn't doing well emotionally.",
     paragraphs: [
       "At that point in my life, I was going through quite a bit. I was partying a lot, I was in an unhealthy relationship — and then I experienced the loss of my brother.",
       "Eventually, I got out of that relationship, stepped away from the partying, and found myself in a place where I really wasn't doing well emotionally.",
@@ -55,8 +99,7 @@ const chapters = [
     imageAlt: "Evan's physical transformation",
     imagePosition: "right",
     accent: "red",
-    pullQuote:
-      "Eight years. 135 pounds to 200 pounds. That kind of transformation doesn't happen overnight.",
+    pullQuote: "Eight years. 135 pounds to 200 pounds. That kind of transformation doesn't happen overnight.",
     paragraphs: [
       "I was spending around two hours a day in the gym, and over the course of eight years, I went from approximately 135 pounds at age 20 to 200 pounds.",
       "That kind of transformation doesn't happen overnight. It takes years of consistency, effort, and dedication.",
@@ -73,8 +116,7 @@ const chapters = [
     imageAlt: "Evan Austin today — strongest ever",
     imagePosition: "left",
     accent: "red",
-    pullQuote:
-      "Now, at 37, I'm probably the biggest and strongest I've ever been. The journey hasn't stopped.",
+    pullQuote: "Now, at 37, I'm probably the biggest and strongest I've ever been. The journey hasn't stopped.",
     paragraphs: [
       "Looking back, I realize the gym became much more than a place where I built my body. It gave me somewhere to direct my energy, something to work toward, and a sense of purpose during some of the most difficult periods of my life.",
       "Fitness isn't just about building muscle or changing the way you look. It's about what happens along the way — developing discipline, building confidence, learning consistency, and discovering what you're capable of.",
@@ -84,154 +126,189 @@ const chapters = [
   },
 ];
 
-/* ─────────────────────────────────────────────
-   Philosophy pillars (shown after chapters)
-───────────────────────────────────────────── */
-const pillars = [
-  {
-    icon: "😴",
-    title: "Rest & Recovery",
-    body: "Sleep 6–8 hrs. Your body recovers while you sleep — cortisol, testosterone, fat loss all depend on it. Don't skip recovery.",
-  },
-  {
-    icon: "💧",
-    title: "Hydration",
-    body: "Aim for a gallon of water a day as a baseline. Adjust for body size, activity, and sweat. Hydration drives performance.",
-  },
-  {
-    icon: "🥩",
-    title: "Keep Diet Simple",
-    body: "I eat like a dog. Basic, consistent, no overthinking. Routine beats perfection. Just do it — every single day.",
-  },
-  {
-    icon: "🔥",
-    title: "Training Intensity",
-    body: "High volume, controlled form, moderate-to-heavy weight. ~1 hour sessions. Feel the muscle working. No going through the motions.",
-  },
-];
+const accentText: Record<string, string> = { red: "text-red-500", neutral: "text-neutral-400" };
+const accentBg: Record<string, string> = { red: "bg-red-500", neutral: "bg-neutral-500" };
+const accentBorder: Record<string, string> = { red: "border-red-500/40", neutral: "border-neutral-500/40" };
+const accentBgLight: Record<string, string> = { red: "bg-red-500/8", neutral: "bg-white/4" };
 
-/* ─────────────────────────────────────────────
-   Accent helpers
-───────────────────────────────────────────── */
-const accentText: Record<string, string> = {
-  red: "text-red-500",
-  neutral: "text-neutral-400",
-};
-const accentBg: Record<string, string> = {
-  red: "bg-red-500",
-  neutral: "bg-neutral-500",
-};
-const accentBorder: Record<string, string> = {
-  red: "border-red-500/40",
-  neutral: "border-neutral-500/40",
-};
-const accentBgLight: Record<string, string> = {
-  red: "bg-red-500/8",
-  neutral: "bg-white/4",
-};
+/* ─── Crosshair corner accent ─── */
+function CornerAccent({ pos }: { pos: "tl" | "tr" | "bl" | "br" }) {
+  const cls = {
+    tl: "top-0 left-0",
+    tr: "top-0 right-0",
+    bl: "bottom-0 left-0",
+    br: "bottom-0 right-0",
+  }[pos];
+  return (
+    <span className={`absolute ${cls} w-3 h-3 pointer-events-none`}>
+      <span className="absolute top-1/2 left-0 w-full h-px bg-white/30 -translate-y-1/2" />
+      <span className="absolute left-1/2 top-0 h-full w-px bg-white/30 -translate-x-1/2" />
+    </span>
+  );
+}
 
+/* ═══════════════════════════════════════
+   MAIN PAGE
+═══════════════════════════════════════ */
 export default function AboutPage() {
   const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
 
   return (
     <main className="bg-[#050505] text-white min-h-screen overflow-x-hidden">
 
-      {/* ══════════════ HERO ══════════════ */}
-      <section
-        ref={heroRef}
-        className="relative min-h-[80vh] flex flex-col items-center justify-end overflow-hidden pb-20 px-6"
-      >
-        {/* Background layers */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-[#0a0a0a] to-[#050505]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(217,35,35,0.13),transparent)]" />
+      {/* ══════════════════════════════════════
+          EDITORIAL HERO — red backdrop + portrait + 4-col stats
+      ══════════════════════════════════════ */}
+      <section ref={heroRef} className="relative w-full min-h-screen flex flex-col overflow-hidden">
 
-        {/* Hero image faded */}
-        <div className="absolute inset-0 opacity-10">
-          <Image
-            src="/images/hero2.png"
-            alt="Evan Austin"
-            fill
-            className="object-cover object-top grayscale"
-            priority
-          />
-        </div>
+        {/* ── Red backdrop (top ~65%) ── */}
+        <div className="absolute inset-0 bg-[#c41e1e]" />
+        {/* Dark fade at bottom */}
+        <div className="absolute bottom-0 left-0 right-0 h-[45%] bg-gradient-to-t from-[#050505] via-[#050505]/90 to-transparent z-10" />
+        {/* Noise grain */}
+        <div
+          className="absolute inset-0 opacity-[0.06] mix-blend-overlay pointer-events-none z-10"
+          style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")" }}
+        />
 
+        {/* ── Evan cinematic portrait (overlapping center-right) ── */}
         <motion.div
-          style={{ y: heroY, opacity: heroOpacity }}
-          className="relative z-10 max-w-5xl w-full"
+          style={{ y: imgY }}
+          className="absolute right-0 md:right-[5%] lg:right-[8%] bottom-[15%] w-[55vw] md:w-[42vw] lg:w-[35vw] max-w-[520px] z-20 pointer-events-none select-none"
         >
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-mono text-[10px] uppercase tracking-[0.35em] text-red-500 mb-5"
-          >
-            Evan Austin · Personal Training
-          </motion.p>
+          <div className="relative w-full aspect-[3/4]">
+            <Image
+              src="/images/evan-hero-cinematic.jpg"
+              alt="Evan Austin"
+              fill
+              className="object-cover object-top"
+              priority
+              sizes="(max-width:768px) 55vw, 40vw"
+            />
+            {/* subtle vignette on photo */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050505]/80" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#c41e1e]/20 via-transparent to-transparent" />
+          </div>
+        </motion.div>
 
-          <motion.h1
+        {/* ── Top content area ── */}
+        <div className="relative z-30 flex flex-col flex-1 px-6 md:px-10 lg:px-16 pt-28 pb-0">
+
+          {/* Avatar badges row (top right) */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.6 }}
+            className="absolute top-24 right-6 md:right-10 lg:right-16 flex items-center gap-2"
+          >
+            {[
+              "/images/media_1789842314508.png",
+              "/images/media_1789842357428.png",
+              "/images/media_1789842333302.png",
+            ].map((src, i) => (
+              <div
+                key={i}
+                className="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-white/40 overflow-hidden relative"
+                style={{ marginLeft: i > 0 ? "-8px" : 0 }}
+              >
+                <Image src={src} alt="Evan" fill className="object-cover grayscale" sizes="44px" />
+              </div>
+            ))}
+            <span className="ml-2 font-mono text-[9px] uppercase tracking-widest text-white/60">
+              Evan Austin
+            </span>
+          </motion.div>
+
+          {/* Giant heading */}
+          <div className="max-w-[55%] md:max-w-[50%] lg:max-w-[45%]">
+            <motion.p
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.1, duration: 0.6 }}
+              className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.35em] text-white/70 mb-4"
+            >
+              Personal Trainer · Bodybuilder
+            </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2, duration: 0.9, ease: [0.21, 0.47, 0.32, 0.98] }}
+              className="text-[2.8rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.5rem] font-black uppercase leading-none tracking-tight text-white"
+            >
+              EVAN
+              <br />
+              AUSTIN
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.45, duration: 0.7 }}
+              className="mt-5 text-sm md:text-base text-white/75 max-w-xs leading-relaxed font-light"
+            >
+              17+ years of consistent training. From 135 lbs to competitive bodybuilder — the work never stops.
+            </motion.p>
+          </div>
+
+          {/* Spacer */}
+          <div className="flex-1 min-h-[180px] md:min-h-[220px]" />
+
+          {/* ── 4-column breakdown bar ── */}
+          <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="text-5xl md:text-7xl lg:text-[5.5rem] font-black uppercase tracking-tight leading-none mb-6"
+            transition={{ delay: 0.7, duration: 0.9, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="relative grid grid-cols-2 lg:grid-cols-4 mb-0"
           >
-            The Story <br />
-            <span className="text-red-500">Behind</span> The Work
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
-            className="text-neutral-400 text-lg md:text-xl max-w-xl leading-relaxed"
-          >
-            From skateparks to bodybuilding stages — the struggle, the loss, the discipline, and what it all means.
-          </motion.p>
-
-          {/* Chapter quick-links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-            className="mt-8 flex flex-wrap gap-3"
-          >
-            {chapters.map((c) => (
-              <a
-                key={c.id}
-                href={`#${c.id}`}
-                className="font-mono text-[10px] uppercase tracking-widest px-4 py-2 rounded-full border border-white/10 text-neutral-400 hover:border-red-500/50 hover:text-red-400 transition-colors"
+            {breakdown.map((col, i) => (
+              <div
+                key={i}
+                className={`relative px-5 py-6 md:px-6 md:py-8 ${
+                  i < breakdown.length - 1 ? "border-r border-white/10" : ""
+                }`}
               >
-                {c.num} {c.label}
-              </a>
+                {/* Column header */}
+                <p className="font-mono text-[9px] uppercase tracking-widest text-neutral-500 mb-3">
+                  {col.label}
+                </p>
+
+                {/* Bullet list */}
+                <ul className="space-y-1.5 mb-5">
+                  {col.bullets.map((b, bi) => (
+                    <li key={bi} className="flex items-start gap-2 text-[11px] md:text-xs text-neutral-300 leading-snug">
+                      <span className="text-red-500 mt-0.5 shrink-0">•</span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Metric box with corner crosshairs */}
+                <div className="relative inline-block border border-white/15 rounded px-4 py-3 bg-white/4 backdrop-blur-sm min-w-[90px]">
+                  <CornerAccent pos="tl" />
+                  <CornerAccent pos="tr" />
+                  <CornerAccent pos="bl" />
+                  <CornerAccent pos="br" />
+                  <div className="flex items-baseline gap-1">
+                    <span className="font-black text-2xl md:text-3xl text-white leading-none">
+                      {col.pct}
+                    </span>
+                    {col.unit && (
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-red-400">
+                        {col.unit}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
             ))}
           </motion.div>
-        </motion.div>
-
-        {/* Scroll line */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.3 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <span className="font-mono text-[9px] uppercase tracking-widest text-neutral-600">
-            Scroll
-          </span>
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="w-px h-10 bg-gradient-to-b from-neutral-600 to-transparent"
-          />
-        </motion.div>
+        </div>
       </section>
 
-      {/* ══════════════ CHAPTERS ══════════════ */}
+      {/* ══════════════════════════════════════
+          STORY CHAPTERS — image + text editorial
+      ══════════════════════════════════════ */}
       <div className="max-w-6xl mx-auto px-6 py-20 space-y-0">
         {chapters.map((chapter, ci) => {
           const isRight = chapter.imagePosition === "right";
@@ -245,19 +322,14 @@ export default function AboutPage() {
               transition={{ duration: 0.9, ease: [0.21, 0.47, 0.32, 0.98] }}
               className="relative py-20 lg:py-28"
             >
-              {/* Divider line */}
               {ci > 0 && (
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
               )}
 
-              <div
-                className={`flex flex-col ${
-                  isRight ? "lg:flex-row" : "lg:flex-row-reverse"
-                } gap-10 lg:gap-16 items-start`}
-              >
-                {/* ── TEXT SIDE ── */}
+              <div className={`flex flex-col ${isRight ? "lg:flex-row" : "lg:flex-row-reverse"} gap-10 lg:gap-16 items-start`}>
+
+                {/* TEXT */}
                 <div className="flex-1 min-w-0">
-                  {/* Chapter label */}
                   <motion.div
                     initial={{ opacity: 0, x: isRight ? -20 : 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -265,18 +337,11 @@ export default function AboutPage() {
                     transition={{ duration: 0.6 }}
                     className="flex items-center gap-3 mb-6"
                   >
-                    <span
-                      className={`font-mono text-[10px] uppercase tracking-[0.35em] ${accentText[chapter.accent]}`}
-                    >
-                      {chapter.num}
-                    </span>
+                    <span className={`font-mono text-[10px] uppercase tracking-[0.35em] ${accentText[chapter.accent]}`}>{chapter.num}</span>
                     <div className={`h-px w-10 ${accentBg[chapter.accent]}`} />
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                      {chapter.label}
-                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{chapter.label}</span>
                   </motion.div>
 
-                  {/* Heading */}
                   <motion.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -288,7 +353,6 @@ export default function AboutPage() {
                     {chapter.heading}
                   </motion.h2>
 
-                  {/* Pull quote */}
                   <motion.div
                     initial={{ opacity: 0, x: isRight ? -20 : 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -296,17 +360,12 @@ export default function AboutPage() {
                     transition={{ duration: 0.7, delay: 0.15 }}
                     className={`relative pl-5 border-l-2 ${accentBorder[chapter.accent]} ${accentBgLight[chapter.accent]} rounded-r-xl p-5 mb-7`}
                   >
-                    <Quote
-                      className={`w-4 h-4 mb-2 opacity-50 ${accentText[chapter.accent]}`}
-                    />
-                    <p
-                      className={`text-base md:text-lg font-semibold leading-relaxed italic ${accentText[chapter.accent]}`}
-                    >
-                      "{chapter.pullQuote}"
+                    <Quote className={`w-4 h-4 mb-2 opacity-50 ${accentText[chapter.accent]}`} />
+                    <p className={`text-base md:text-lg font-semibold leading-relaxed italic ${accentText[chapter.accent]}`}>
+                      &ldquo;{chapter.pullQuote}&rdquo;
                     </p>
                   </motion.div>
 
-                  {/* Body paragraphs */}
                   <div className="space-y-4">
                     {chapter.paragraphs.map((para, pi) => (
                       <motion.p
@@ -323,7 +382,7 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                {/* ── IMAGE SIDE ── */}
+                {/* IMAGE */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0.93, y: 30 }}
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
@@ -332,16 +391,9 @@ export default function AboutPage() {
                   className="w-full lg:w-[42%] shrink-0"
                 >
                   <div className="relative">
-                    {/* Chapter number watermark */}
-                    <span
-                      className={`absolute -top-6 ${
-                        isRight ? "-right-3" : "-left-3"
-                      } font-black text-[7rem] leading-none select-none pointer-events-none z-0 opacity-[0.04]`}
-                    >
+                    <span className={`absolute -top-6 ${isRight ? "-right-3" : "-left-3"} font-black text-[7rem] leading-none select-none pointer-events-none z-0 opacity-[0.04]`}>
                       {chapter.num}
                     </span>
-
-                    {/* Image frame */}
                     <div className="relative rounded-2xl overflow-hidden border border-white/8 shadow-2xl shadow-black/70 group">
                       <div className="aspect-[3/4] relative">
                         <Image
@@ -351,18 +403,11 @@ export default function AboutPage() {
                           className="object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700"
                           sizes="(max-width: 768px) 100vw, 42vw"
                         />
-                        {/* Dark overlay */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-                        {/* Caption bar */}
                         <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between">
                           <div>
-                            <p className="font-mono text-[9px] uppercase tracking-widest text-neutral-400 mb-0.5">
-                              {chapter.num}
-                            </p>
-                            <p className="font-bold text-xs uppercase tracking-wider text-white">
-                              {chapter.label}
-                            </p>
+                            <p className="font-mono text-[9px] uppercase tracking-widest text-neutral-400 mb-0.5">{chapter.num}</p>
+                            <p className="font-bold text-xs uppercase tracking-wider text-white">{chapter.label}</p>
                           </div>
                           {chapter.accent === "red" && (
                             <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
@@ -370,8 +415,6 @@ export default function AboutPage() {
                         </div>
                       </div>
                     </div>
-
-                    {/* Accent glow behind image */}
                     {chapter.accent === "red" && (
                       <div className="absolute -inset-4 bg-red-600/5 rounded-3xl blur-2xl -z-10" />
                     )}
@@ -383,114 +426,79 @@ export default function AboutPage() {
         })}
       </div>
 
-      {/* ══════════════ PHILOSOPHY PILLARS ══════════════ */}
+      {/* ══════════════════════════════════════
+          PHILOSOPHY PILLARS
+      ══════════════════════════════════════ */}
       <section className="bg-[#0a0a0a] border-t border-white/5 py-24 px-6">
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mb-14"
-          >
-            <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-red-500 mb-4">
-              The Philosophy
-            </p>
+          <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="mb-14">
+            <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-red-500 mb-4">The Philosophy</p>
             <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
-              How I Coach.<br />
-              <span className="text-neutral-500">What I Live By.</span>
+              How I Coach.<br /><span className="text-neutral-500">What I Live By.</span>
             </h2>
           </motion.div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {pillars.map((pillar, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="bg-[#111] border border-white/8 rounded-2xl p-6 hover:border-red-500/30 hover:bg-[#141414] transition-all group"
-              >
-                <span className="text-3xl mb-4 block">{pillar.icon}</span>
-                <h3 className="font-bold uppercase tracking-widest text-xs text-white mb-3 group-hover:text-red-400 transition-colors">
-                  {pillar.title}
-                </h3>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  {pillar.body}
-                </p>
+            {[
+              { icon: "😴", title: "Rest & Recovery", body: "Sleep 6–8 hrs. Your body recovers while you sleep — cortisol, testosterone, fat loss all depend on it. Don't skip recovery." },
+              { icon: "💧", title: "Hydration", body: "Aim for a gallon of water a day as a baseline. Adjust for body size, activity, and sweat. Hydration drives performance." },
+              { icon: "🥩", title: "Keep Diet Simple", body: "I eat like a dog. Basic, consistent, no overthinking. Routine beats perfection. Just do it — every single day." },
+              { icon: "🔥", title: "Training Intensity", body: "High volume, controlled form, moderate-to-heavy weight. ~1 hour sessions. Feel the muscle working. No going through the motions." },
+            ].map((p, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="bg-[#111] border border-white/8 rounded-2xl p-6 hover:border-red-500/30 hover:bg-[#141414] transition-all group">
+                <span className="text-3xl mb-4 block">{p.icon}</span>
+                <h3 className="font-bold uppercase tracking-widest text-xs text-white mb-3 group-hover:text-red-400 transition-colors">{p.title}</h3>
+                <p className="text-neutral-400 text-sm leading-relaxed">{p.body}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ══════════════ CLOSING QUOTE ══════════════ */}
+      {/* ══════════════════════════════════════
+          CLOSING QUOTE
+      ══════════════════════════════════════ */}
       <section className="py-24 px-6">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9 }}
-            className="text-center"
-          >
-            <div className="text-5xl mb-6 opacity-30">"</div>
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }}>
+            <div className="text-5xl mb-6 opacity-30">&ldquo;</div>
             <p className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-white mb-6">
-              Sometimes you walk into the gym looking to change your body,
-              and somewhere along the way, you end up{" "}
+              Sometimes you walk into the gym looking to change your body, and somewhere along the way, you end up{" "}
               <span className="text-red-500">changing your entire life.</span>
             </p>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-              — Evan Austin
-            </p>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">— Evan Austin</p>
           </motion.div>
         </div>
       </section>
 
-      {/* ══════════════ CTA ══════════════ */}
+      {/* ══════════════════════════════════════
+          CTA
+      ══════════════════════════════════════ */}
       <section className="pb-24 px-6">
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative bg-gradient-to-br from-[#111] to-[#0c0c0c] border border-white/8 rounded-2xl p-10 md:p-16 overflow-hidden"
-          >
-            {/* BG accent */}
+          <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
+            className="relative bg-gradient-to-br from-[#111] to-[#0c0c0c] border border-white/8 rounded-2xl p-10 md:p-16 overflow-hidden">
             <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
-
             <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-red-500 mb-3">
-                  Ready to begin?
-                </p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-red-500 mb-3">Ready to begin?</p>
                 <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight">
-                  You bring the commitment.<br />
-                  <span className="text-red-500">I'll provide the direction.</span>
+                  You bring the commitment.<br /><span className="text-red-500">I&apos;ll provide the direction.</span>
                 </h3>
                 <p className="text-neutral-400 mt-4 max-w-lg leading-relaxed">
                   No shortcuts. No overnight fixes. Real results earned through discipline, consistency, and hard work.
                 </p>
               </div>
-
               <div className="flex flex-col gap-3 shrink-0">
                 <Link href="/contact">
-                  <motion.button
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold uppercase tracking-widest text-xs px-8 py-4 rounded-xl transition-colors"
-                  >
+                  <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
+                    className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold uppercase tracking-widest text-xs px-8 py-4 rounded-xl transition-colors">
                     Book a Consultation <ArrowRight className="w-4 h-4" />
                   </motion.button>
                 </Link>
                 <Link href="/services">
-                  <motion.button
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white font-bold uppercase tracking-widest text-xs px-8 py-4 rounded-xl transition-colors w-full justify-center"
-                  >
+                  <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
+                    className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white font-bold uppercase tracking-widest text-xs px-8 py-4 rounded-xl transition-colors w-full justify-center">
                     View Services
                   </motion.button>
                 </Link>
