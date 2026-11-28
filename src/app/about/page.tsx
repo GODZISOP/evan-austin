@@ -173,23 +173,20 @@ export default function AboutPage() {
           style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")" }}
         />
 
-        {/* ── Evan cinematic portrait (overlapping center-right) ── */}
+        {/* ── Evan transparent cutout portrait (seamlessly on red backdrop, no background box) ── */}
         <motion.div
           style={{ y: imgY }}
-          className="absolute right-0 md:right-[5%] lg:right-[8%] bottom-[15%] w-[55vw] md:w-[42vw] lg:w-[35vw] max-w-[520px] z-20 pointer-events-none select-none"
+          className="absolute right-0 md:right-[4%] lg:right-[6%] bottom-[12%] md:bottom-[8%] w-[58vw] md:w-[44vw] lg:w-[36vw] max-w-[540px] z-20 pointer-events-none select-none"
         >
           <div className="relative w-full aspect-[3/4]">
             <Image
-              src="/images/evan-hero-cinematic.jpg"
+              src="/images/evan-cutout.png"
               alt="Evan Austin"
               fill
-              className="object-cover object-top"
+              className="object-contain object-bottom drop-shadow-[0_25px_50px_rgba(0,0,0,0.6)]"
               priority
-              sizes="(max-width:768px) 55vw, 40vw"
+              sizes="(max-width:768px) 58vw, 40vw"
             />
-            {/* subtle vignette on photo */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050505]/80" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#c41e1e]/20 via-transparent to-transparent" />
           </div>
         </motion.div>
 
