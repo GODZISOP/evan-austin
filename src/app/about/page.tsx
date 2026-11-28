@@ -159,145 +159,173 @@ export default function AboutPage() {
     <main className="bg-[#050505] text-white min-h-screen overflow-x-hidden">
 
       {/* ══════════════════════════════════════
-          EDITORIAL HERO — red backdrop + portrait + 4-col stats
+          EDITORIAL HERO — balanced, animated, centered layout
       ══════════════════════════════════════ */}
-      <section ref={heroRef} className="relative w-full min-h-screen flex flex-col overflow-hidden">
+      <section ref={heroRef} className="relative w-full min-h-[92vh] lg:min-h-screen flex flex-col justify-between overflow-hidden bg-[#c41e1e]">
 
-        {/* ── Red backdrop (top ~65%) ── */}
-        <div className="absolute inset-0 bg-[#c41e1e]" />
-        {/* Dark fade at bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-[45%] bg-gradient-to-t from-[#050505] via-[#050505]/90 to-transparent z-10" />
-        {/* Noise grain */}
+        {/* ── Background Editorial Depth & Lighting ── */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#d92323] via-[#b81818] to-[#8a0f0f]" />
+        
+        {/* Subtle radial spotlight on Evan */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/4 w-[600px] h-[600px] bg-red-400/20 rounded-full blur-[120px] pointer-events-none" />
+
+        {/* Giant Watermark Typography across center (fills negative space with editorial polish) */}
+        <div className="absolute top-[32%] left-0 right-0 overflow-hidden pointer-events-none select-none z-0">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 0.12, x: 0 }}
+            transition={{ duration: 1.2, delay: 0.3 }}
+            className="font-black text-[12vw] tracking-tighter uppercase whitespace-nowrap text-white leading-none pl-6"
+          >
+            WALKING RÉSUMÉ
+          </motion.div>
+        </div>
+
+        {/* Noise grain overlay */}
         <div
-          className="absolute inset-0 opacity-[0.06] mix-blend-overlay pointer-events-none z-10"
+          className="absolute inset-0 opacity-[0.05] mix-blend-overlay pointer-events-none z-10"
           style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")" }}
         />
 
-        {/* ── Evan transparent cutout portrait (seamlessly on red backdrop, no background box) ── */}
-        <motion.div
-          style={{ y: imgY }}
-          className="absolute right-0 md:right-[4%] lg:right-[6%] bottom-[12%] md:bottom-[8%] w-[58vw] md:w-[44vw] lg:w-[36vw] max-w-[540px] z-20 pointer-events-none select-none"
-        >
-          <div className="relative w-full aspect-[3/4]">
-            <Image
-              src="/images/evan-cutout.png"
-              alt="Evan Austin"
-              fill
-              className="object-contain object-bottom drop-shadow-[0_25px_50px_rgba(0,0,0,0.6)]"
-              priority
-              sizes="(max-width:768px) 58vw, 40vw"
-            />
-          </div>
-        </motion.div>
-
-        {/* ── Top content area ── */}
-        <div className="relative z-30 flex flex-col flex-1 px-6 md:px-10 lg:px-16 pt-28 pb-0">
-
-          {/* Avatar badges row (top right) */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
-            className="absolute top-24 right-6 md:right-10 lg:right-16 flex items-center gap-2"
-          >
-            {[
-              "/images/media_1789842314508.png",
-              "/images/media_1789842357428.png",
-              "/images/media_1789842333302.png",
-            ].map((src, i) => (
-              <div
-                key={i}
-                className="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-white/40 overflow-hidden relative"
-                style={{ marginLeft: i > 0 ? "-8px" : 0 }}
-              >
-                <Image src={src} alt="Evan" fill className="object-cover grayscale" sizes="44px" />
-              </div>
-            ))}
-            <span className="ml-2 font-mono text-[9px] uppercase tracking-widest text-white/60">
-              Evan Austin
-            </span>
-          </motion.div>
-
-          {/* Giant heading */}
-          <div className="max-w-[55%] md:max-w-[50%] lg:max-w-[45%]">
-            <motion.p
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1, duration: 0.6 }}
-              className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.35em] text-white/70 mb-4"
+        {/* ── Top Header Bar & Branding ── */}
+        <div className="relative z-30 px-6 md:px-12 lg:px-16 pt-24 md:pt-28 flex flex-col md:flex-row justify-between items-start gap-6">
+          
+          {/* Main Title Block */}
+          <div className="max-w-xl">
+            <motion.div
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15, duration: 0.6 }}
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[10px] font-mono uppercase tracking-[0.25em] text-white/90 mb-4 backdrop-blur-sm"
             >
-              Personal Trainer · Bodybuilder
-            </motion.p>
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+              ELITE FITNESS & MINDSET PHILOSOPHY
+            </motion.div>
+
             <motion.h1
-              initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2, duration: 0.9, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="text-[2.8rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.5rem] font-black uppercase leading-none tracking-tight text-white"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25, duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white leading-[0.95]"
             >
-              EVAN
+              OUR CORE
               <br />
-              AUSTIN
+              <span className="text-white drop-shadow-md">PHILOSOPHY</span>
             </motion.h1>
+
             <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.45, duration: 0.7 }}
-              className="mt-5 text-sm md:text-base text-white/75 max-w-xs leading-relaxed font-light"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.7 }}
+              className="mt-4 text-sm md:text-base text-white/85 max-w-md font-normal leading-relaxed"
             >
-              17+ years of consistent training. From 135 lbs to competitive bodybuilder — the work never stops.
+              17+ years of relentless consistency. You bring the commitment, I&apos;ll provide the direction.
             </motion.p>
           </div>
 
-          {/* Spacer */}
-          <div className="flex-1 min-h-[180px] md:min-h-[220px]" />
-
-          {/* ── 4-column breakdown bar ── */}
+          {/* Top-Right Badge Stack */}
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.5, duration: 0.7 }}
+            className="flex items-center gap-3 bg-black/30 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-full shadow-lg"
+          >
+            <div className="flex -space-x-2">
+              {[
+                "/images/media_1789842314508.png",
+                "/images/media_1789842357428.png",
+                "/images/media_1789842333302.png",
+              ].map((src, i) => (
+                <div
+                  key={i}
+                  className="w-8 h-8 rounded-full border-2 border-white/60 overflow-hidden relative shadow-sm"
+                >
+                  <Image src={src} alt="Evan" fill className="object-cover grayscale hover:grayscale-0 transition-all" sizes="32px" />
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-col">
+              <span className="font-bold text-xs uppercase tracking-wider text-white">Evan Austin</span>
+              <span className="font-mono text-[9px] uppercase tracking-widest text-white/70">Certified Coach</span>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* ── Centered Evan Cutout Portrait with Smooth Animations ── */}
+        <div className="relative z-20 flex-1 flex items-end justify-center pointer-events-none select-none min-h-[360px] md:min-h-[440px] lg:min-h-[500px]">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, y: 50 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ delay: 0.35, duration: 0.9, ease: [0.21, 0.47, 0.32, 0.98] }}
+            style={{ y: imgY }}
+            className="relative w-[75vw] sm:w-[60vw] md:w-[48vw] lg:w-[38vw] max-w-[540px] aspect-[3/4] -mb-4 lg:-mb-8"
+          >
+            {/* Subtle energetic aura behind cutout */}
+            <div className="absolute inset-x-8 top-12 bottom-0 bg-black/35 rounded-full blur-2xl -z-10" />
+
+            {/* Floating animation wrapper */}
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              className="relative w-full h-full"
+            >
+              <Image
+                src="/images/evan-cutout.png"
+                alt="Evan Austin"
+                fill
+                className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)]"
+                priority
+                sizes="(max-width: 768px) 75vw, 40vw"
+              />
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* ── 4-Column Breakdown Row (Clear Glassmorphism Cards) ── */}
+        <div className="relative z-30 px-6 md:px-12 lg:px-16 pb-8 md:pb-12 pt-2">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.9, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="relative grid grid-cols-2 lg:grid-cols-4 mb-0"
+            transition={{ delay: 0.6, duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4"
           >
             {breakdown.map((col, i) => (
-              <div
+              <motion.div
                 key={i}
-                className={`relative px-5 py-6 md:px-6 md:py-8 ${
-                  i < breakdown.length - 1 ? "border-r border-white/10" : ""
-                }`}
+                whileHover={{ y: -5, backgroundColor: "rgba(0, 0, 0, 0.55)" }}
+                transition={{ duration: 0.2 }}
+                className="relative bg-black/40 backdrop-blur-md border border-white/15 hover:border-white/30 rounded-xl p-5 md:p-6 flex flex-col justify-between transition-colors shadow-xl shadow-black/30"
               >
-                {/* Column header */}
-                <p className="font-mono text-[9px] uppercase tracking-widest text-neutral-500 mb-3">
-                  {col.label}
-                </p>
-
-                {/* Bullet list */}
-                <ul className="space-y-1.5 mb-5">
-                  {col.bullets.map((b, bi) => (
-                    <li key={bi} className="flex items-start gap-2 text-[11px] md:text-xs text-neutral-300 leading-snug">
-                      <span className="text-red-500 mt-0.5 shrink-0">•</span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <h3 className="font-bold text-sm md:text-base uppercase tracking-wider text-white mb-3">
+                    {col.label}
+                  </h3>
+                  <ul className="space-y-1.5 mb-5">
+                    {col.bullets.map((b, bi) => (
+                      <li key={bi} className="flex items-start gap-2 text-xs text-white/80 leading-relaxed font-light">
+                        <span className="text-red-400 mt-0.5 shrink-0">•</span>
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
                 {/* Metric box with corner crosshairs */}
-                <div className="relative inline-block border border-white/15 rounded px-4 py-3 bg-white/4 backdrop-blur-sm min-w-[90px]">
+                <div className="relative inline-flex items-baseline gap-1.5 border border-white/25 rounded-lg px-4 py-2.5 bg-white/10 backdrop-blur-sm self-start">
                   <CornerAccent pos="tl" />
                   <CornerAccent pos="tr" />
                   <CornerAccent pos="bl" />
                   <CornerAccent pos="br" />
-                  <div className="flex items-baseline gap-1">
-                    <span className="font-black text-2xl md:text-3xl text-white leading-none">
-                      {col.pct}
+                  <span className="font-black text-2xl md:text-3xl text-white leading-none">
+                    {col.pct}
+                  </span>
+                  {col.unit && (
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-white/70">
+                      {col.unit}
                     </span>
-                    {col.unit && (
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-red-400">
-                        {col.unit}
-                      </span>
-                    )}
-                  </div>
+                  )}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>
