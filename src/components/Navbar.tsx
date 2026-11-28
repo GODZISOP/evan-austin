@@ -135,6 +135,9 @@ export default function Navbar() {
           <Link href="/#about">
             <span className="cursor-pointer hover:text-red-500 transition-colors">About</span>
           </Link>
+          <Link href="/about">
+            <span className="cursor-pointer hover:text-red-500 transition-colors">My Story</span>
+          </Link>
           <Link href="/services">
             <span className="cursor-pointer hover:text-red-500 transition-colors">Services</span>
           </Link>
@@ -573,6 +576,16 @@ export default function Navbar() {
                     </motion.div>
                   )}
                 </AnimatePresence>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.28 }}>
+                <Link
+                  href="/about"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-3 text-2xl font-bold uppercase tracking-widest text-white hover:text-red-500 transition-colors border-b border-white/8"
+                >
+                  My Story
+                </Link>
               </motion.div>
 
               <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>

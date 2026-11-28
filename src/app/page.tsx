@@ -690,6 +690,55 @@ export default function Home() {
                 </motion.div>
 
               </div>
+
+              {/* ── View Full Story CTA ── */}
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: false, amount: 0.4 }}
+                variants={driftUp}
+                transition={{ delay: 0.5 }}
+                className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-5"
+              >
+                <Link href="/about">
+                  <motion.button
+                    whileHover={{ scale: 1.03, backgroundColor: "#b91c1c" }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                    className="group relative inline-flex items-center gap-3 bg-red-600 text-white font-bold uppercase tracking-widest text-xs px-8 py-4 rounded-xl overflow-hidden"
+                  >
+                    {/* animated shimmer */}
+                    <motion.span
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full"
+                      animate={{ translateX: ["−100%", "200%"] }}
+                      transition={{ duration: 2, repeat: Infinity, repeatDelay: 1.5, ease: "easeInOut" }}
+                    />
+                    <span className="relative z-10">View Full Story</span>
+                    <motion.svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16" height="16" viewBox="0 0 24 24"
+                      fill="none" stroke="currentColor" strokeWidth="2.5"
+                      strokeLinecap="round" strokeLinejoin="round"
+                      className="relative z-10"
+                      animate={{ x: [0, 4, 0] }}
+                      transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                    >
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </motion.svg>
+                  </motion.button>
+                </Link>
+
+                <motion.p
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: false }}
+                  transition={{ delay: 0.7, duration: 0.6 }}
+                  className="text-[11px] font-mono uppercase tracking-widest text-neutral-500"
+                >
+                  My story · Recovery · Diet · Training philosophy
+                </motion.p>
+              </motion.div>
+
             </div>
           </div>
           
