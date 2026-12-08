@@ -220,8 +220,8 @@ const albums = [
     title: "ASPIRE",
     count: "TO INSPIRE",
     images: [
-      "/images/media_1789842357428.png?v=5",
-      "/images/media_side_pose.jpg?v=5"
+      "/images/evan-physique-pose.jpg",
+      "/images/evan-sauna-pose.jpg"
     ]
   },
   {
@@ -238,8 +238,8 @@ const albums = [
     title: "GO HARD",
     count: "OR GO HOME",
     images: [
-      "/images/media_1789842373916.png",
-      "/images/media_1789842357428.png?v=5"
+      "/images/evan-sauna-pose.jpg",
+      "/images/media_1789842373916.png"
     ]
   },
   {
@@ -248,10 +248,16 @@ const albums = [
     count: "LIFESTYLE",
     images: [
       "/images/media_1789842333302.png?v=2",
-      "/images/media_1789842314508.png"
+      "/images/media_side_pose.jpg?v=5"
     ]
   }
 ];
+
+const getImageObjectPosition = (src: string) => {
+  if (src.includes("evan-sauna-pose")) return "50% 65%";
+  if (src.includes("evan-physique-pose")) return "50% 10%";
+  return "50% 15%";
+};
 
 const GallerySection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -342,24 +348,40 @@ const GallerySection = () => {
                 <div
                   key={album.id}
                   onClick={() => setActiveIndex(idx)}
-                  className={`relative flex flex-col shrink-0 cursor-pointer snap-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isActive ? 'w-[240px] md:w-[320px] h-[90%] md:h-full' : 'w-[160px] md:w-[240px] h-[65%]'}`}
+                  className={`relative flex flex-col shrink-0 cursor-pointer snap-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isActive ? 'w-[260px] md:w-[540px] h-[90%] md:h-full' : 'w-[160px] md:w-[240px] h-[65%]'}`}
                   style={{ zIndex }}
                 >
                   <motion.div 
                     style={{ x: xTransform, rotateZ: rotateTransform }}
-                    className="w-full h-full relative flex flex-col gap-4 will-change-transform"
+                    className={`w-full flex-1 min-h-0 relative flex gap-3 will-change-transform ${isActive && !isMobile ? 'flex-row' : 'flex-col'}`}
                   >
                      {isActive ? (
                        isMobile ? (
-                         <img src={album.images[0]} className="w-full h-full object-cover object-center grayscale transition-all duration-700 rounded-sm shadow-2xl" />
+                         <img
+                           src={album.images[0]}
+                           style={{ objectPosition: getImageObjectPosition(album.images[0]) }}
+                           className="w-full h-full object-cover grayscale transition-all duration-700 rounded-sm shadow-2xl"
+                         />
                        ) : (
                          <>
-                           <img src={album.images[0]} className="w-full h-1/2 object-cover object-center grayscale hover:grayscale-0 transition-all duration-700 rounded-sm shadow-2xl" />
-                           <img src={album.images[1]} className="w-full h-1/2 object-cover object-center grayscale hover:grayscale-0 transition-all duration-700 rounded-sm shadow-2xl" />
+                           <img
+                             src={album.images[0]}
+                             style={{ objectPosition: getImageObjectPosition(album.images[0]) }}
+                             className="flex-1 min-w-0 h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 rounded-sm shadow-2xl"
+                           />
+                           <img
+                             src={album.images[1]}
+                             style={{ objectPosition: getImageObjectPosition(album.images[1]) }}
+                             className="flex-1 min-w-0 h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 rounded-sm shadow-2xl"
+                           />
                          </>
                        )
                      ) : (
-                       <img src={album.images[0]} className="w-full h-full object-cover object-center grayscale opacity-50 hover:opacity-100 transition-all duration-700 rounded-sm shadow-xl" />
+                       <img
+                         src={album.images[0]}
+                         style={{ objectPosition: getImageObjectPosition(album.images[0]) }}
+                         className="w-full h-full object-cover grayscale opacity-50 hover:opacity-100 transition-all duration-700 rounded-sm shadow-xl"
+                       />
                      )}
                   </motion.div>
                   

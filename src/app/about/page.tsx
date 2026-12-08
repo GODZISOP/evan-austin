@@ -95,7 +95,7 @@ const chapters = [
     num: "03",
     label: "The Transformation",
     heading: "135 lbs to 200 lbs —\nEight Years of Work",
-    image: "/images/media_1789842395998.png",
+    image: "/images/evan-physique-pose.jpg",
     imageAlt: "Evan's physical transformation",
     imagePosition: "right",
     accent: "red",
@@ -112,7 +112,7 @@ const chapters = [
     num: "04",
     label: "Where I Stand Today",
     heading: "37 Years Old &\nStill Pushing Forward",
-    image: "/images/media_side_pose.jpg",
+    image: "/images/evan-sauna-pose.jpg",
     imageAlt: "Evan Austin today — strongest ever",
     imagePosition: "left",
     accent: "red",
@@ -235,8 +235,8 @@ export default function AboutPage() {
           >
             <div className="flex -space-x-2">
               {[
-                "/images/media_1789842314508.png",
-                "/images/media_1789842357428.png",
+                "/images/evan-physique-pose.jpg",
+                "/images/evan-sauna-pose.jpg",
                 "/images/media_1789842333302.png",
               ].map((src, i) => (
                 <div

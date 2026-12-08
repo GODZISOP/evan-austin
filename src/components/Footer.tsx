@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { ReactNode } from "react";
+import BrandLogo from "@/components/BrandLogo";
 
 const ScrollRevealCharacter = ({ children, progress, range }: { children: ReactNode, progress: any, range: [number, number] }) => {
   const color = useTransform(progress, range, ["#222222", "#ffffff"]);
@@ -21,9 +22,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-24">
           {/* Brand */}
           <div className="md:col-span-2 flex flex-col items-start">
-            <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-6">
-              <div className="w-6 h-6 bg-red-600 rounded-sm transform rotate-45" />
-            </div>
+            <Link href="/" aria-label="Evan Austin Home" className="mb-6">
+              <BrandLogo size="lg" showWordmark={true} />
+            </Link>
             <p className="text-white/60 text-sm max-w-sm leading-relaxed mb-6 font-light">
               Personalized coaching for people who are ready to get stronger, move better, and become the most disciplined version of themselves. No shortcuts. No excuses. Just progress.
             </p>

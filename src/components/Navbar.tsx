@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import Image from "next/image";
 import { 
   Menu, 
@@ -120,10 +121,8 @@ export default function Navbar() {
           initial="hidden" animate="visible" variants={driftUp} transition={{ delay: 0.1 }}
           className="flex items-center pointer-events-auto"
         >
-          <Link href="/">
-            <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform">
-              <div className="w-4 h-4 bg-red-600 rounded-sm transform rotate-45" />
-            </div>
+          <Link href="/" aria-label="Evan Austin Home">
+            <BrandLogo size="sm" showWordmark={true} />
           </Link>
         </motion.div>
 

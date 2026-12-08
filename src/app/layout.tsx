@@ -15,6 +15,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Evan Austin | Elite Athletic & Fitness Coaching",
   description: "Personalized coaching, competition hypertrophy splits, and discipline-driven training systems by Coach Evan Austin.",
+  icons: {
+    icon: [
+      { url: "/images/evan-logo.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/images/evan-logo.svg",
+    apple: "/images/evan-logo.svg",
+  },
 };
 
 import Navbar from "@/components/Navbar";
