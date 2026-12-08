@@ -238,8 +238,8 @@ const albums = [
     title: "GO HARD",
     count: "OR GO HOME",
     images: [
-      "/images/evan-sauna-pose.jpg?v=2",
-      "/images/media_1789842373916.png"
+      "/images/media_1789842373916.png",
+      "/images/media_side_pose.jpg?v=5"
     ]
   },
   {
