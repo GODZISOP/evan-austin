@@ -211,7 +211,7 @@ const albums = [
     title: "COACH EVAN",
     count: "DEFIANTLY JACK3D",
     images: [
-      "/images/media_1789842395998.png",
+      "/images/evan-sauna-closeup.jpg",
       "/images/media_1789842373916.png"
     ]
   },
@@ -221,7 +221,7 @@ const albums = [
     count: "TO INSPIRE",
     images: [
       "/images/evan-physique-pose.jpg",
-      "/images/evan-sauna-pose.jpg"
+      "/images/evan-sauna-pose.jpg?v=2"
     ]
   },
   {
@@ -230,7 +230,7 @@ const albums = [
     count: "ADHD FOCUS",
     images: [
       "/images/media_1789842314508.png",
-      "/images/media_1789842395998.png"
+      "/images/evan-sauna-closeup.jpg"
     ]
   },
   {
@@ -238,7 +238,7 @@ const albums = [
     title: "GO HARD",
     count: "OR GO HOME",
     images: [
-      "/images/evan-sauna-pose.jpg",
+      "/images/evan-sauna-pose.jpg?v=2",
       "/images/media_1789842373916.png"
     ]
   },
@@ -254,7 +254,8 @@ const albums = [
 ];
 
 const getImageObjectPosition = (src: string) => {
-  if (src.includes("evan-sauna-pose")) return "50% 65%";
+  if (src.includes("evan-sauna-pose")) return "50% 45%";
+  if (src.includes("evan-sauna-closeup")) return "50% 35%";
   if (src.includes("evan-physique-pose")) return "50% 10%";
   return "50% 15%";
 };
